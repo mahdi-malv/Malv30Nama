@@ -30,8 +30,8 @@ import wtf.mahdi.tv30nama.domain.TitleType
 import wtf.mahdi.tv30nama.domain.UserAccount
 import wtf.mahdi.tv30nama.domain.UserListType
 
-// Maps `result` elements to the domain. Field names come from the official app's code; no live
-// answer was available, so items that lack the essentials are skipped and only an unusable top level is an error.
+// Maps `result` elements to the domain. Not every field is confirmed against a live
+// answer, so items that lack the essentials are skipped and only an unusable top level is an error.
 
 /** [this] when it can hold data. PHP sends "" or [] for "nothing", which is fine; null or a number is not. */
 internal fun JsonElement.orMalformed(): JsonElement =
@@ -99,7 +99,7 @@ private fun names(json: JsonElement?): List<String> =
 
 internal fun imageSet(json: JsonElement?): ImageSet {
   val poster = json["poster"]
-  // The Android build of the official app reads the webp branch.
+  // Prefer webp, then jpg.
   fun size(name: String) = poster.at("webp", name).webUrl ?: poster.at("jpg", name).webUrl ?: poster[name].webUrl
   return ImageSet(
     posterSmall = size("small") ?: size("thumb"),
@@ -208,7 +208,7 @@ internal fun menuEntries(json: JsonElement): List<MenuEntry> {
   return (menu["categories"].items + menu["genres"].items)
     .mapNotNull { entry ->
       val slug = entry["slug"].string ?: return@mapNotNull null
-      // Announced titles have nothing to play; the official app hides the entry as well.
+      // Announced titles have nothing to play.
       if (slug == "coming-soon") null else MenuEntry(slug, entry.text ?: slug.humanized())
     }
     .distinctBy { it.slug }
@@ -390,9 +390,9 @@ internal fun clockMs(text: String?): Long? {
 }
 
 /**
- * Finds every object that carries a link, however deep. The official TV app never calls
- * `action/download`, so only the SDK's field names are certain; children inherit scalars such as
- * the season or quality of the objects around them.
+ * Finds every object that carries a link, however deep. The shape of `action/download` isn't
+ * fixed, so only the field names are relied on; children inherit scalars such as the season or
+ * quality of the objects around them.
  */
 internal fun directLinks(download: JsonElement): List<DirectLink> {
   download.orMalformed()

@@ -22,6 +22,16 @@ An unofficial 30nama client for Android TV, built with Kotlin and Jetpack Compos
 - A 30nama account
 - A free SubDL key, only if you want to search for more subtitles
 
+## Install
+
+Download the APK from the [latest release](https://github.com/mahdi-malv/Malv30Nama/releases/latest) and sideload it on your TV:
+
+```sh
+adb install -r Malv30Nama-1.0.apk
+```
+
+See the [changelog](CHANGELOG.md) for what each version brings.
+
 ## Build
 
 You need JDK 17 and the Android SDK.
@@ -30,7 +40,6 @@ You need JDK 17 and the Android SDK.
 
    ```properties
    sdk.dir=/path/to/Android/sdk
-   THIRTYNAMA_API_KEY=your_client_key
    ```
 
 2. Build and install on a connected TV:
@@ -40,17 +49,18 @@ You need JDK 17 and the Android SDK.
    adb install -r app/build/outputs/apk/release/app-release.apk
    ```
 
-### Keys
+### Optional keys
 
-| Property | Required | Purpose |
-| --- | --- | --- |
-| `THIRTYNAMA_API_KEY` | Yes | Client key sent with every API request. Not included in this repository. |
-| `SUBDL_API_KEY` | No | Default key for subtitle search. You can also add one in Settings. |
-| `THIRTYNAMA_TOKEN` | No | Signs in automatically with a session token. |
-| `THIRTYNAMA_USER`, `THIRTYNAMA_PASS` | No | Signs in automatically with an account. |
+The app builds and runs without these. Add them to `local.properties` if you want them.
+
+| Property | Purpose |
+| --- | --- |
+| `SUBDL_API_KEY` | Default key for subtitle search. You can also add one in Settings. |
+| `THIRTYNAMA_TOKEN` | Signs in automatically with a session token. |
+| `THIRTYNAMA_USER`, `THIRTYNAMA_PASS` | Signs in automatically with an account. |
 
 > [!WARNING]
-> These values are compiled into the APK, and anyone who has the APK can extract them. Leave out your personal keys and login before you share a build.
+> These values become part of the APK. Leave out your personal keys and login before you share a build.
 
 ## Tests
 

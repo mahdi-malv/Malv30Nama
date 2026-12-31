@@ -197,7 +197,7 @@ class DefaultAuthRepository(
   private suspend fun fetchAccount(token: String): Account {
     val answer = api.exchange("user", token = token)
     if (!answer.success) {
-      // The official app signs out on any `success: false` here. A server fault says nothing about the token.
+      // Sign out only when the token was refused. A server fault says nothing about it.
       if (answer.isHttpSuccess || answer.status == 401) throw AppException.Unauthorized()
       throw AppException.Server(answer.message ?: "The server answered with an error (HTTP ${answer.status}).")
     }

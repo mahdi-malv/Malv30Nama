@@ -26,7 +26,7 @@ import wtf.mahdi.tv30nama.domain.FilterOption
 import wtf.mahdi.tv30nama.domain.SkipKind
 import wtf.mahdi.tv30nama.domain.TitleType
 
-/** The samples are built from the fields the official app reads; none was captured from the live API. */
+/** The samples are written by hand; none is a live API answer. */
 class ThirtyNamaSerializationTest {
   private fun parse(text: String) = lenientJson.parseToJsonElement(text)
 

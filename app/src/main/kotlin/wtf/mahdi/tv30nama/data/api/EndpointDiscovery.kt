@@ -15,7 +15,7 @@ import okhttp3.OkHttpClient
 import wtf.mahdi.tv30nama.domain.AppException
 import wtf.mahdi.tv30nama.domain.PreferencesStore
 
-/** Finds a backend host that answers `action/test`, the way the official SDK does. */
+/** Finds a backend host that answers `action/test`. */
 class EndpointDiscovery(
   client: OkHttpClient,
   private val preferences: PreferencesStore,

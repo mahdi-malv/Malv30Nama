@@ -57,7 +57,7 @@ data class HomeRow(
 data class HomeFeed(val hero: List<TitleSummary>, val rows: List<HomeRow>)
 
 data class ContinueItem(
-  /** What the server expects for dismissing; the official app sends the title id. */
+  /** What the server expects for dismissing: the title id. */
   val id: String,
   val title: TitleSummary,
   val season: Int? = null,

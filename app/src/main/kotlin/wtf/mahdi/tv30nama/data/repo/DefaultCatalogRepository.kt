@@ -71,7 +71,7 @@ class DefaultCatalogRepository(
         null
       }
     if (feed != null && (feed.hero.isNotEmpty() || feed.rows.isNotEmpty())) return feed
-    // The official TV app only uses this one, so "home" may not be open to its API key.
+    // "home" may not be open to every API key; this one is.
     return homeFrom("home_stream")
   }
 
@@ -168,7 +168,7 @@ class DefaultCatalogRepository(
     cached(listKey(type)) { titles(it, 1) }
 
   override suspend fun toggleUserList(type: UserListType, postId: String) {
-    // "add" is also what the official app sends to remove a title.
+    // "add" is a toggle: it also removes a title.
     api.call("user_list", mapOf("action" to "add", "group" to type.group, "post_id" to postId), retry = Retry.IF_UNSENT)
     // An added title isn't in the stored list yet; the next refresh brings it.
     dropFromCache(listKey(type), postId)

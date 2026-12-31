@@ -15,6 +15,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import wtf.mahdi.tv30nama.data.api.ActionTransport
 import wtf.mahdi.tv30nama.data.repo.DefaultCatalogRepository
 import wtf.mahdi.tv30nama.domain.AppException
 import wtf.mahdi.tv30nama.domain.PlayableSource
@@ -44,7 +45,7 @@ class ThirtyNamaApiClientTest {
     assertEquals(mapOf("query" to "matrix", "streamonly" to "false", "page" to "2"), request.form())
     assertEquals("tok", request.getHeader("c-token"))
     assertEquals("1.0.0", request.getHeader("c-version-number"))
-    assertEquals(BuildConfig.THIRTYNAMA_API_KEY, request.getHeader("c-api-key"))
+    assertEquals(ActionTransport.API_KEY, request.getHeader("c-api-key"))
     listOf("c-bypass-limits", "c-return-requests", "c-ssr-user-ip").forEach { assertNull(request.getHeader(it)) }
   }
 

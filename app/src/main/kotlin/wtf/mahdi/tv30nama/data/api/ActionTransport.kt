@@ -19,7 +19,6 @@ import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.Response
 import okio.BufferedSink
-import wtf.mahdi.tv30nama.BuildConfig
 import wtf.mahdi.tv30nama.domain.AppException
 
 /** The connection broke before a whole answer arrived. */
@@ -62,7 +61,7 @@ internal class ActionTransport(client: OkHttpClient) {
       Request.Builder()
         .url("$endpoint/action/$action")
         .header("Accept", "application/json")
-        .header("c-api-key", BuildConfig.THIRTYNAMA_API_KEY)
+        .header("c-api-key", API_KEY)
         .header("c-version-number", API_CLIENT_VERSION)
         .header("c-language", LANGUAGE)
         .apply { if (token.isNotEmpty()) header("c-token", token) }
@@ -117,7 +116,10 @@ internal class ActionTransport(client: OkHttpClient) {
     }
 
   internal companion object {
-    // The official client sends its SDK config version, not the app version.
+    /** Identifies the client, not the user; the same for every install. */
+    const val API_KEY = "VdapnkLG9EHsSmF8yeKcb4253RAuN6YX"
+
+    // The version of the API client, not of the app.
     const val API_CLIENT_VERSION = "1.0.0"
     const val LANGUAGE = "en"
   }

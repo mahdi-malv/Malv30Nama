@@ -26,7 +26,7 @@ android {
     versionCode = 1
     versionName = "1.0"
 
-    listOf("THIRTYNAMA_API_KEY", "THIRTYNAMA_USER", "THIRTYNAMA_PASS", "THIRTYNAMA_TOKEN", "SUBDL_API_KEY").forEach {
+    listOf("THIRTYNAMA_USER", "THIRTYNAMA_PASS", "THIRTYNAMA_TOKEN", "SUBDL_API_KEY").forEach {
       buildConfigField("String", it, localSecret(it))
     }
     ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64") }
