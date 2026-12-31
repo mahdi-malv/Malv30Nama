@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#0B0D10" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#F5B82E" android:pathData="M40,52h76v76h-76z" />
+    <path android:fillColor="#0B0D10" android:pathData="M66,70l34,20l-34,20z" />
+    <!-- "30" -->
+    <path android:strokeColor="#F2F4F7" android:strokeWidth="9" android:strokeLineJoin="round" android:strokeLineCap="round"
+        android:pathData="M144,64h32l-18,22c26,0 26,34 0,34c-8,0 -13,-3 -16,-8" />
+    <path android:strokeColor="#F2F4F7" android:strokeWidth="9"
+        android:pathData="M214,62c-24,0 -24,58 0,58c24,0 24,-58 0,-58z" />
+    <!-- "TV" -->
+    <path android:strokeColor="#F5B82E" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M248,92h20M258,92v28M274,92l9,28l9,-28" />
+</vector>
